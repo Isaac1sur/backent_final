@@ -1,0 +1,210 @@
+/* ==================================== */
+/* 1. TIPOGRAFÍA Y VARIABLES DEL TEMA */
+/* ==================================== */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Nuevos colores oscuros para el degradado de fondo */
+  --bg-color-1: #1a1a2e; /* Azul Marino Oscuro */
+  --bg-color-2: #0f3460; /* Azul Púrpura Oscuro */
+  --bg-color-3: #22577a; /* Azul Verdoso Oscuro */
+  
+  --surface-color: rgba(30, 30, 30, 0.9); /* Fondo de contenedores semi-transparente */
+  --text-color: #48eaff;
+  --primary-color: #00ff99; /* Verde Neón para resaltar */
+  --highlight-color: #444444;
+  --neon-glow: 0 0 10px var(--primary-color), 0 0 20px rgba(0, 255, 153, 0.4); /* Glow fuerte */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto Mono', monospace;
+  color: var(--text-color);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  /* Aplicación del degradado animado */
+  background: radial-gradient(
+    circle at center,
+    var(--bg-color-1) 0%,
+    var(--bg-color-2) 50%,
+    var(--bg-color-3) 100%
+  );
+  background-size: 300% 300%;
+  animation: color-pulse 20s ease infinite; /* Animación de cambio de color */
+}
+
+/* Animación: El degradado pulsa y cambia de color lentamente desde el centro */
+@keyframes color-pulse {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-color: #1a2e1a; } /* Ejemplo de tono intermedio 1 */
+  50% { background-position: 100% 50%; }
+  75% { background-color: #0f1c30; } /* Ejemplo de tono intermedio 2 */
+}
+
+/* ==================================== */
+/* 2. CONTENEDORES DE PÁGINA (Login, Register, Dashboard, Search) */
+/* ==================================== */
+
+/* Ajuste del contenedor principal (cuadros de Login, etc.) */
+.content-container {
+  background-color: var(--surface-color);
+  padding: 30px;
+  border-radius: 12px; /* Bordes redondeados modernos */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--primary-color);
+  margin: 40px auto;
+  box-sizing: border-box;
+  position: relative; 
+  z-index: 10;
+  max-width: 900px;
+  width: 90%;
+}
+
+h2, h3 {
+  color: var(--primary-color);
+  border-bottom: 1px solid var(--primary-color);
+  padding-bottom: 10px;
+  margin-top: 0;
+  text-shadow: 0 0 5px rgba(0, 255, 153, 0.5);
+}
+
+/* ==================================== */
+/* 3. NAVEGACIÓN (Elementos Buscar, Registro, Login como cuadros interactivos) */
+/* ==================================== */
+
+nav {
+  background-color: rgba(30, 30, 30, 0.7); /* Menos opaco para ver el fondo */
+  padding: 15px 24px;
+  border-bottom: 1px solid var(--primary-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: flex-start; /* Alinea los elementos al inicio */
+}
+
+nav a, .nav-link-button {
+  /* Estilo base del cuadro interactivo */
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 8px; /* Bordes redondeados para el cuadro */
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* Necesario para el efecto espejo */
+  display: block;
+}
+
+/* Efecto de brillo y escala al pasar el cursor (Hover) */
+nav a:hover, .nav-link-button:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: var(--neon-glow); /* Aplicar brillo */
+  transform: scale(1.05); /* Agrandar ligeramente */
+  background-color: rgba(0, 255, 153, 0.05);
+}
+
+/* Efecto de 'Espejo' o 'Reflejo' sobre el cuadro */
+nav a::after, .nav-link-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 30%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3); /* Color del reflejo */
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+}
+
+nav a:hover::after, .nav-link-button:hover::after {
+    left: 130%; /* Mueve el reflejo a través del cuadro al hacer hover */
+}
+
+nav button { /* Botón de Salir */
+    /* ... (Mismos estilos que antes, solo asegúrate de añadir margin-left: auto) */
+    background: none;
+    color: #ff4d4f;
+    border: 2px solid #ff4d4f;
+    padding: 8px 15px;
+    border-radius: 50px;
+    margin-left: auto; /* Empuja el botón "Salir" a la derecha */
+    font-size: 0.9em;
+}
+
+/* ==================================== */
+/* 4. ELEMENTOS DE INTERACCIÓN GENERAL (Inputs y Botones) */
+/* ==================================== */
+
+/* Inputs y Selects (Conservados del diseño moderno anterior) */
+input, select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-bottom: 2px solid var(--highlight-color);
+  border-radius: 4px 4px 0 0; 
+  background-color: var(--highlight-color);
+  color: var(--text-color);
+  box-sizing: border-box;
+  transition: border-bottom-color 0.3s, background-color 0.3s;
+}
+input:focus, select:focus {
+  border-bottom-color: var(--primary-color);
+  background-color: #555555;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Botones Principales (Conservados del diseño moderno anterior) */
+button {
+  background-color: var(--primary-color);
+  color: var(--surface-color); 
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 15px;
+  transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+}
+
+button:hover {
+  background-color: #66ffc2; 
+  box-shadow: var(--neon-glow);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Botones secundarios (en listas) */
+li button {
+  background: none;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: normal;
+  margin: 0 5px;
+  /* ... estilos ... */
+}
+
+/* Listas (Canciones/Artistas) */
+li {
+  /* ... estilos ... */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
